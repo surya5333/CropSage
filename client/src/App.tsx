@@ -12,10 +12,11 @@ import HeroSection from "@/components/HeroSection";
 import FarmerDashboard from "@/components/FarmerDashboard";
 import FarmerRegistration from "@/components/FarmerRegistration";
 import DiseaseDetection from "@/components/DiseaseDetection";
+import CommunityHub from "@/components/CommunityHub";
 import AdminPanel from "@/components/AdminPanel";
 import NotFound from "@/pages/not-found";
 
-type ViewMode = "landing" | "register" | "dashboard" | "disease" | "admin";
+type ViewMode = "landing" | "register" | "dashboard" | "disease" | "community" | "admin";
 
 function CropWiseApp() {
   const [currentView, setCurrentView] = useState<ViewMode>("landing");
@@ -46,6 +47,10 @@ function CropWiseApp() {
     setCurrentView("disease");
   };
 
+  const handleCommunity = () => {
+    setCurrentView("community");
+  };
+
   const renderCurrentView = () => {
     switch (currentView) {
       case "landing":
@@ -72,6 +77,9 @@ function CropWiseApp() {
                   </Button>
                   <Button variant="outline" onClick={() => setCurrentView("disease")}>
                     Disease Detection
+                  </Button>
+                  <Button variant="outline" onClick={() => setCurrentView("community")}>
+                    Community Hub
                   </Button>
                   <Button variant="outline" onClick={handleAdminAccess}>
                     Admin Panel
@@ -111,6 +119,19 @@ function CropWiseApp() {
           <div className="min-h-screen bg-muted/30 py-8">
             <div className="container px-4">
               <DiseaseDetection />
+            </div>
+          </div>
+        );
+
+      case "community":
+        return (
+          <div className="min-h-screen bg-background">
+            <div className="container px-4 py-6">
+              <CommunityHub 
+                onCreatePost={(data) => console.log("New community post:", data)}
+                onLikePost={(id) => console.log("Liked post:", id)}
+                onReplyToPost={(id, reply) => console.log("Reply to post:", id, reply)}
+              />
             </div>
           </div>
         );
