@@ -1,0 +1,44 @@
+Project Name: AI-based Crop Recommendation System (Offline-First Hybrid Architecture)
+
+Purpose
+Empower farmers in low-connectivity and resource-constrained environments to make informed decisions on crop selection, disease management, weather forecasting, and market trends through an AI-powered mobile app designed with offline-first principles and cloud enhancement.
+
+Core Features
+Offline-First Functionality: Local storage of critical data (farmer profile, farm polygons, weather, soil reports) and instant crop/disease inference using on-device lightweight ML models (TFLite/ONNX).
+
+Cloud-Enhanced Services: Heavy ML model training, market & weather global forecasts, data aggregation, backups, and community Q&A, accessible when connectivity is available.
+
+Multilingual Voice + Text + Image Input: Easy-to-use interfaces supporting regional languages and voice commands with offline speech recognition and text-to-speech.
+
+Robust Sync & Conflict Handling: Operation queue with batched push/pull sync protocols ensuring data consistency, idempotency, and user-friendly conflict resolution.
+
+Security & Privacy: Local data encryption, secure token handling, HTTPS communication, and explicit user consent for uploads.
+
+Resource Optimization: Efficient network use with syncing large media only over Wi-Fi/charging; background sync with retry and backoff.
+
+Tech Stack & Tools
+Mobile Frontend: Flutter (Cross-platform), local DB (SQLite/Realm), offline ML models (TFLite/ONNX).
+
+Backend: Node.js / FastAPI, REST & gRPC APIs, microservices architecture.
+
+Data Sources: APIs from IMD, OpenWeather, ISRO SoilGrids, eNAM, Agmarknet.
+
+ML models: TensorFlow/PyTorch for crop recommendation, CNNs for disease detection.
+
+Voice Processing: Vosk, Whisper Tiny, Coqui or native platform engines for offline STT/TTS.
+
+Monitoring: Cloud telemetry for usage, sync status, ML model confidence.
+
+Prototype Focus
+Implement offline-first mobile UI with sample farmer data forms, local DB caching.
+
+Integrate small TFLite/ONNX ML models for instant crop recommendation and disease detection from pictures.
+
+Show offline/online status with last synced timestamp.
+
+Build basic sync queue and mock cloud API for later syncing.
+
+Implement simple user roles (Farmer and Admin) with access control for modules.
+
+Include explicit privacy screen and local data encryption.
+
