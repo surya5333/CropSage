@@ -8,7 +8,8 @@ import {
   boolean,
   timestamp,
   jsonb,
-  pgEnum
+  pgEnum,
+  index
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -22,12 +23,28 @@ export const postCategoryEnum = pgEnum("post_category", ["question", "experience
 export const schemeStatusEnum = pgEnum("scheme_status", ["active", "upcoming", "closed"]);
 export const applicationStatusEnum = pgEnum("application_status", ["draft", "submitted", "approved", "rejected"]);
 
-// Users table
+// Session storage table (required for Replit Auth)
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: jsonb("sess").notNull(),
+    expire: timestamp("expire").notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)],
+);
+
+// Users table - adapted for Replit Auth
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  passwordHash: text("password_hash").notNull(),
-  email: text("email"),
+  // Replit Auth fields
+  email: text("email").unique(),
+  firstName: text("first_name"),
+  lastName: text("last_name"),
+  profileImageUrl: text("profile_image_url"),
+  // Additional fields for farmer system
+  username: text("username").unique(),
+  passwordHash: text("password_hash"),
   phone: text("phone"),
   role: userRoleEnum("role").default("farmer").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -285,6 +302,15 @@ export const insertUserSchema = createInsertSchema(users).pick({
   role: true,
 });
 
+// Upsert schema for Replit Auth
+export const upsertUserSchema = createInsertSchema(users).pick({
+  id: true,
+  email: true,
+  firstName: true,
+  lastName: true,
+  profileImageUrl: true,
+});
+
 export const insertPostLikeSchema = createInsertSchema(postLikes).omit({
   id: true,
   createdAt: true,
@@ -346,6 +372,7 @@ export const insertWeatherAlertSchema = createInsertSchema(weatherAlerts).omit({
 
 // Types
 export type InsertUser = z.infer<typeof insertUserSchema>;
+export type UpsertUser = z.infer<typeof upsertUserSchema>;
 export type User = typeof users.$inferSelect;
 
 export type InsertFarmerProfile = z.infer<typeof insertFarmerProfileSchema>;
