@@ -13,10 +13,11 @@ import FarmerDashboard from "@/components/FarmerDashboard";
 import FarmerRegistration from "@/components/FarmerRegistration";
 import DiseaseDetection from "@/components/DiseaseDetection";
 import CommunityHub from "@/components/CommunityHub";
+import GovernmentSchemes from "@/components/GovernmentSchemes";
 import AdminPanel from "@/components/AdminPanel";
 import NotFound from "@/pages/not-found";
 
-type ViewMode = "landing" | "register" | "dashboard" | "disease" | "community" | "admin";
+type ViewMode = "landing" | "register" | "dashboard" | "disease" | "community" | "schemes" | "admin";
 
 function CropWiseApp() {
   const [currentView, setCurrentView] = useState<ViewMode>("landing");
@@ -81,6 +82,9 @@ function CropWiseApp() {
                   <Button variant="outline" onClick={() => setCurrentView("community")}>
                     Community Hub
                   </Button>
+                  <Button variant="outline" onClick={() => setCurrentView("schemes")}>
+                    Government Schemes
+                  </Button>
                   <Button variant="outline" onClick={handleAdminAccess}>
                     Admin Panel
                   </Button>
@@ -131,6 +135,18 @@ function CropWiseApp() {
                 onCreatePost={(data) => console.log("New community post:", data)}
                 onLikePost={(id) => console.log("Liked post:", id)}
                 onReplyToPost={(id, reply) => console.log("Reply to post:", id, reply)}
+              />
+            </div>
+          </div>
+        );
+
+      case "schemes":
+        return (
+          <div className="min-h-screen bg-background">
+            <div className="container px-4 py-6">
+              <GovernmentSchemes 
+                onApplyScheme={(id) => console.log("Apply for scheme:", id)}
+                onViewDetails={(id) => console.log("View scheme details:", id)}
               />
             </div>
           </div>

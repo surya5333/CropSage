@@ -74,6 +74,9 @@ export default function Header({
           <Button variant="ghost" data-testid="nav-community">
             Community
           </Button>
+          <Button variant="ghost" data-testid="nav-schemes">
+            Schemes
+          </Button>
           {userRole === "admin" && (
             <Button variant="ghost" data-testid="nav-admin">
               Admin Panel
@@ -165,6 +168,9 @@ export default function Header({
             </Button>
             <Button variant="ghost" className="justify-start" data-testid="nav-mobile-community">
               Community
+            </Button>
+            <Button variant="ghost" className="justify-start" data-testid="nav-mobile-schemes">
+              Government Schemes
             </Button>
             {userRole === "admin" && (
               <Button variant="ghost" className="justify-start" data-testid="nav-mobile-admin">
