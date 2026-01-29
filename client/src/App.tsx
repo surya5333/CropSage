@@ -16,8 +16,10 @@ import CommunityHub from "@/components/CommunityHub";
 import GovernmentSchemes from "@/components/GovernmentSchemes";
 import AdminPanel from "@/components/AdminPanel";
 import NotFound from "@/pages/not-found";
+import RecommendationsPage from "@/components/RecommendationsPage";
+import IrrigationControl from "@/components/IrrigationControl";
 
-type ViewMode = "landing" | "register" | "dashboard" | "disease" | "community" | "schemes" | "admin";
+type ViewMode = "landing" | "register" | "dashboard" | "disease" | "community" | "schemes" | "admin" | "recommendations" | "irrigation";
 
 function CropWiseApp() {
   const [currentView, setCurrentView] = useState<ViewMode>("landing");
@@ -164,6 +166,24 @@ function CropWiseApp() {
           </div>
         );
 
+      case "recommendations":
+        return (
+          <div className="min-h-screen bg-background">
+            <div className="container px-4 py-6">
+              <RecommendationsPage />
+            </div>
+          </div>
+        );
+
+      case "irrigation":
+        return (
+          <div className="min-h-screen bg-background">
+            <div className="container px-4 py-6">
+              <IrrigationControl />
+            </div>
+          </div>
+        );
+
       default:
         return <NotFound />;
     }
@@ -178,6 +198,7 @@ function CropWiseApp() {
           currentLanguage="English"
           userRole={userRole || "farmer"}
           userName={userRole === "admin" ? "Admin User" : "राज पटेल"}
+          onNavigate={(v) => setCurrentView(v as ViewMode)}
         />
       )}
 

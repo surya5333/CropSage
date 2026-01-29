@@ -104,10 +104,10 @@ export default function WeatherWidget({
   return (
     <Card className="w-full" data-testid="weather-widget">
       <CardHeader className="pb-3">
-        <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
-            <MapPin className="h-5 w-5 text-primary" />
-            Weather Forecast
+        <div className="flex items-center justify-between min-w-0">
+          <CardTitle className="flex items-center gap-2 min-w-0">
+            <MapPin className="h-5 w-5 text-primary flex-shrink-0" />
+            <span className="truncate">Weather Forecast</span>
           </CardTitle>
           <Button
             variant="ghost"
@@ -115,11 +115,12 @@ export default function WeatherWidget({
             onClick={handleRefresh}
             disabled={isLoading}
             data-testid="button-refresh-weather"
+            className="flex-shrink-0"
           >
             <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
           </Button>
         </div>
-        <p className="text-sm text-muted-foreground" data-testid="weather-location">
+        <p className="text-sm text-muted-foreground truncate" data-testid="weather-location">
           {weatherData.location}
         </p>
       </CardHeader>
@@ -182,17 +183,17 @@ export default function WeatherWidget({
             {weatherData.forecast.map((day, index) => (
               <div 
                 key={index} 
-                className="flex items-center justify-between p-3 rounded-lg hover-elevate"
+                className="flex items-center justify-between p-3 rounded-lg hover-elevate min-w-0"
                 data-testid={`forecast-day-${index}`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   {getWeatherIcon(day.condition)}
-                  <div>
-                    <p className="text-sm font-medium">{day.day}</p>
-                    <p className="text-xs text-muted-foreground">{day.condition}</p>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium truncate">{day.day}</p>
+                    <p className="text-xs text-muted-foreground truncate">{day.condition}</p>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="text-right flex-shrink-0">
                   <p className="text-sm font-medium">
                     {day.high}°/{day.low}°
                   </p>
@@ -211,11 +212,11 @@ export default function WeatherWidget({
               <Badge
                 key={index}
                 variant={alert.type === "warning" ? "destructive" : "secondary"}
-                className="w-full justify-start p-3 h-auto text-left"
+                className="w-full justify-start p-3 h-auto text-left min-w-0"
                 data-testid={`weather-alert-${index}`}
               >
                 <AlertTriangle className="h-4 w-4 mr-2 flex-shrink-0" />
-                <span className="text-sm">{alert.message}</span>
+                <span className="text-sm truncate">{alert.message}</span>
               </Badge>
             ))}
           </div>

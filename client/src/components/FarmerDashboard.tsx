@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import CropRecommendationCard from "./CropRecommendationCard";
 import WeatherWidget from "./WeatherWidget";
+import AIAssistant from "./AIAssistant";
 
 interface FarmerProfile {
   name: string;
@@ -186,17 +187,17 @@ export default function FarmerDashboard({
                 {currentProfile.localName}
               </p>
               <div className="flex flex-wrap gap-4 mt-2 text-sm">
-                <div className="flex items-center gap-1">
-                  <MapPin className="h-4 w-4 text-muted-foreground" />
-                  <span data-testid="farm-location">{currentProfile.farmLocation}</span>
+                <div className="flex items-center gap-1 min-w-0">
+                  <MapPin className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                  <span data-testid="farm-location" className="truncate">{currentProfile.farmLocation}</span>
                 </div>
-                <div className="flex items-center gap-1">
-                  <BarChart3 className="h-4 w-4 text-muted-foreground" />
-                  <span data-testid="farm-size">{currentProfile.farmSize}</span>
+                <div className="flex items-center gap-1 min-w-0">
+                  <BarChart3 className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                  <span data-testid="farm-size" className="truncate">{currentProfile.farmSize}</span>
                 </div>
-                <div className="flex items-center gap-1">
-                  <Calendar className="h-4 w-4 text-muted-foreground" />
-                  <span data-testid="experience">{currentProfile.experience} experience</span>
+                <div className="flex items-center gap-1 min-w-0">
+                  <Calendar className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                  <span data-testid="experience" className="truncate">{currentProfile.experience} experience</span>
                 </div>
               </div>
             </div>
@@ -303,10 +304,15 @@ export default function FarmerDashboard({
               {activeTab === "overview" && (
                 <div className="space-y-4">
                   <div>
+                    <h3 className="font-semibold mb-2">AI Assistant</h3>
+                    <AIAssistant className="mb-4" />
+                  </div>
+
+                  <div>
                     <h3 className="font-semibold mb-2">Primary Crops</h3>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                       {currentProfile.primaryCrops.map((crop) => (
-                        <Badge key={crop} variant="secondary" data-testid={`crop-${crop.toLowerCase()}`}>
+                        <Badge key={crop} variant="secondary" data-testid={`crop-${crop.toLowerCase()}`} className="truncate max-w-[120px]">
                           {crop}
                         </Badge>
                       ))}
@@ -336,11 +342,11 @@ export default function FarmerDashboard({
                           <div className="mt-1">
                             {getActivityIcon(activity.type, activity.status)}
                           </div>
-                          <div className="flex-1">
-                            <p className="text-sm font-medium">{activity.title}</p>
-                            <p className="text-xs text-muted-foreground">{activity.description}</p>
-                            <p className="text-xs text-muted-foreground mt-1">{activity.time}</p>
-                          </div>
+                          <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium truncate">{activity.title}</p>
+                          <p className="text-xs text-muted-foreground truncate">{activity.description}</p>
+                          <p className="text-xs text-muted-foreground mt-1">{activity.time}</p>
+                        </div>
                         </div>
                       ))}
                     </div>
@@ -377,9 +383,9 @@ export default function FarmerDashboard({
                         <div className="mt-1">
                           {getActivityIcon(activity.type, activity.status)}
                         </div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">{activity.title}</p>
-                          <p className="text-xs text-muted-foreground">{activity.description}</p>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium truncate">{activity.title}</p>
+                          <p className="text-xs text-muted-foreground truncate">{activity.description}</p>
                           <p className="text-xs text-muted-foreground mt-1">{activity.time}</p>
                         </div>
                       </div>

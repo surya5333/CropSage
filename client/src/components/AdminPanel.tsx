@@ -49,8 +49,8 @@ export default function AdminPanel({ onViewFarmer, onExportData }: AdminPanelPro
   const farmers: FarmerData[] = [
     {
       id: "1",
-      name: "Rajesh Patel",
-      location: "Anand, Gujarat",
+      name: "Rajesh kumar",
+      location: "Anantapur, Andhra pradesh",
       farmSize: "5.2 acres",
       primaryCrops: ["Cotton", "Wheat"],
       lastActive: "2 hours ago",

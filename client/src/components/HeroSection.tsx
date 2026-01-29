@@ -79,10 +79,10 @@ export default function HeroSection({ onGetStarted, onWatchDemo }: HeroSectionPr
             
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
               Smart Farming with
-              <span className="block text-primary-foreground">CropWise AI</span>
+              <span className="block text-primary-foreground break-words">CropWise AI</span>
             </h1>
             
-            <p className="text-xl sm:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto">
+            <p className="text-xl sm:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto break-words">
               Empower your farming decisions with AI-driven crop recommendations, 
               disease detection, and weather insights. Works offline for rural connectivity.
             </p>

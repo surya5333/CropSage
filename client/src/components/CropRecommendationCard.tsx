@@ -72,15 +72,15 @@ export default function CropRecommendationCard({
     <Card className="hover-elevate" data-testid={`crop-card-${recommendation.id}`}>
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
               <Leaf className="h-6 w-6 text-primary" />
             </div>
-            <div>
-              <CardTitle className="text-lg" data-testid={`crop-name-${recommendation.id}`}>
+            <div className="min-w-0">
+              <CardTitle className="text-lg truncate" data-testid={`crop-name-${recommendation.id}`}>
                 {recommendation.name}
               </CardTitle>
-              <p className="text-sm text-muted-foreground">{recommendation.localName}</p>
+              <p className="text-sm text-muted-foreground truncate">{recommendation.localName}</p>
             </div>
           </div>
           <Button
@@ -88,6 +88,7 @@ export default function CropRecommendationCard({
             size="sm"
             onClick={handleSaveForLater}
             data-testid={`button-save-${recommendation.id}`}
+            className="flex-shrink-0"
           >
             <Heart className={`h-4 w-4 ${isSaved ? 'fill-red-500 text-red-500' : ''}`} />
           </Button>
@@ -106,21 +107,21 @@ export default function CropRecommendationCard({
 
         {/* Key Metrics */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-chart-1" />
-            <div>
+          <div className="flex items-center gap-2 min-w-0">
+            <TrendingUp className="h-4 w-4 text-chart-1 flex-shrink-0" />
+            <div className="min-w-0">
               <p className="text-xs text-muted-foreground">Expected Yield</p>
-              <p className="text-sm font-medium" data-testid={`yield-${recommendation.id}`}>
+              <p className="text-sm font-medium truncate" data-testid={`yield-${recommendation.id}`}>
                 {recommendation.expectedYield}
               </p>
             </div>
           </div>
           
-          <div className="flex items-center gap-2">
-            <DollarSign className="h-4 w-4 text-chart-2" />
-            <div>
+          <div className="flex items-center gap-2 min-w-0">
+            <DollarSign className="h-4 w-4 text-chart-2 flex-shrink-0" />
+            <div className="min-w-0">
               <p className="text-xs text-muted-foreground">Market Price</p>
-              <p className="text-sm font-medium" data-testid={`price-${recommendation.id}`}>
+              <p className="text-sm font-medium truncate" data-testid={`price-${recommendation.id}`}>
                 {recommendation.marketPrice}
               </p>
             </div>
@@ -129,19 +130,19 @@ export default function CropRecommendationCard({
 
         {/* Additional Info */}
         <div className="space-y-2">
-          <div className="flex items-center gap-2 text-sm">
-            <Calendar className="h-4 w-4 text-muted-foreground" />
-            <span>Plant: {recommendation.plantingTime}</span>
+          <div className="flex items-center gap-2 text-sm min-w-0">
+            <Calendar className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+            <span className="truncate">Plant: {recommendation.plantingTime}</span>
           </div>
           
-          <div className="flex items-center gap-2 text-sm">
-            <Droplets className="h-4 w-4 text-blue-500" />
-            <span>Water: {recommendation.waterRequirement}</span>
+          <div className="flex items-center gap-2 text-sm min-w-0">
+            <Droplets className="h-4 w-4 text-blue-500 flex-shrink-0" />
+            <span className="truncate">Water: {recommendation.waterRequirement}</span>
           </div>
           
-          <div className="flex items-center gap-2 text-sm">
-            <Thermometer className="h-4 w-4 text-orange-500" />
-            <span>Soil: {recommendation.soilType}</span>
+          <div className="flex items-center gap-2 text-sm min-w-0">
+            <Thermometer className="h-4 w-4 text-orange-500 flex-shrink-0" />
+            <span className="truncate">Soil: {recommendation.soilType}</span>
           </div>
         </div>
 
@@ -160,9 +161,9 @@ export default function CropRecommendationCard({
           <p className="text-sm font-medium mb-2">Why recommended:</p>
           <ul className="text-sm text-muted-foreground space-y-1">
             {recommendation.reasons.slice(0, 2).map((reason, index) => (
-              <li key={index} className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
-                <span>{reason}</span>
+              <li key={index} className="flex items-start gap-2 min-w-0">
+                <span className="text-primary mt-1 flex-shrink-0">•</span>
+                <span className="truncate">{reason}</span>
               </li>
             ))}
           </ul>
